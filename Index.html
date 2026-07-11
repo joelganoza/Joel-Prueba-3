@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Rocket SA | Consultoría, Marketing e Inteligencia Artificial</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#081120;
+color:white;
+overflow-x:hidden;
+}
+
+/* Fondo animado */
+
+body::before{
+content:'';
+position:fixed;
+width:200%;
+height:200%;
+background:
+radial-gradient(circle,#00d4ff33 2px,transparent 3px);
+animation:stars 60s linear infinite;
+z-index:-2;
+}
+
+@keyframes stars{
+
+from{
+transform:translateY(0);
+}
+
+to{
+transform:translateY(-500px);
+}
+
+}
+
+header{
+
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:18px 70px;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+background:rgba(0,0,0,.45);
+backdrop-filter:blur(15px);
+
+z-index:1000;
+
+}
+
+.logo{
+
+font-size:35px;
+font-weight:800;
+color:#00e5ff;
+letter-spacing:2px;
+
+}
+
+.logo span{
+color:#ff4081;
+}
+
+nav a{
+
+color:white;
+text-decoration:none;
+margin-left:30px;
+font-weight:600;
+transition:.3s;
+
+}
+
+nav a:hover{
+
+color:#00d4ff;
+
+}
+
+.hero{
+
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+
+padding:40px;
+
+background:
+linear-gradient(135deg,#071d49,#001b44,#1f005c);
+
+}
+
+.hero h1{
+
+font-size:70px;
+margin-bottom:20px;
+
+animation:fadeUp 1s;
+
+}
+
+.hero p{
+
+font-size:22px;
+max-width:900px;
+margin:auto;
+
+color:#ddd;
+
+animation:fadeUp 2s;
+
+}
+
+.btn{
+
+margin-top:40px;
+
+display:inline-block;
+
+padding:18px 45px;
+
+border-radius:50px;
+
+background:linear-gradient(90deg,#00e5ff,#00ff99);
+
+color:#000;
+
+font-weight:bold;
+
+text-decoration:none;
+
+transition:.4s;
+
+box-shadow:0 0 35px #00ffff;
+
+}
+
+.btn:hover{
+
+transform:translateY(-6px);
+
+box-shadow:0 0 60px cyan;
+
+}
+
+section{
+
+padding:120px 10%;
+
+}
+
+.titulo{
+
+text-align:center;
+
+font-size:45px;
+
+margin-bottom:70px;
+
+color:#00e5ff;
+
+}
+
+/* Cards */
+
+.grid{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+gap:35px;
+
+}
+
+.card{
+
+background:rgba(255,255,255,.05);
+
+padding:35px;
+
+border-radius:25px;
+
+transition:.4s;
+
+border:1px solid rgba(255,255,255,.15);
+
+}
+
+.card:hover{
+
+transform:translateY(-12px);
+
+background:linear-gradient(135deg,#00d4ff,#0040ff);
+
+}
+
+.card h3{
+
+margin-bottom:20px;
+
+font-size:28px;
+
+}
+
+.card p{
+
+color:#ddd;
+
+line-height:1.8;
+
+}
+
+/* Estadísticas */
+
+.stats{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+
+text-align:center;
+
+gap:30px;
+
+}
+
+.number{
+
+font-size:60px;
+
+font-weight:800;
+
+color:#00ffcc;
+
+}
+
+.label{
+
+font-size:18px;
+
+margin-top:10px;
+
+}
+
+/* Redes */
+
+.social{
+
+display:flex;
+
+justify-content:center;
+
+gap:30px;
+
+margin-top:40px;
+
+}
+
+.social a{
+
+width:70px;
+
+height:70px;
+
+border-radius:50%;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+background:#00d4ff;
+
+font-size:30px;
+
+color:black;
+
+text-decoration:none;
+
+transition:.4s;
+
+}
+
+.social a:hover{
+
+transform:scale(1.2) rotate(360deg);
+
+background:#ff4081;
+
+}
+
+/* Contacto */
+
+form{
+
+max-width:700px;
+
+margin:auto;
+
+display:flex;
+
+flex-direction:column;
+
+gap:20px;
+
+}
+
+input,textarea{
+
+padding:18px;
+
+border:none;
+
+border-radius:12px;
+
+font-size:16px;
+
+}
+
+button{
+
+padding:18px;
+
+border:none;
+
+border-radius:50px;
+
+background:linear-gradient(90deg,#00d4ff,#00ff88);
+
+font-size:18px;
+
+font-weight:bold;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+transform:scale(1.05);
+
+}
+
+footer{
+
+padding:35px;
+
+text-align:center;
+
+background:black;
+
+color:#999;
+
+}
+
+@keyframes fadeUp{
+
+from{
+
+opacity:0;
+
+transform:translateY(60px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+@media(max-width:768px){
+
+.hero h1{
+
+font-size:42px;
+
+}
+
+header{
+
+padding:20px;
+
+flex-direction:column;
+
+}
+
+nav{
+
+margin-top:20px;
+
+}
+
+nav a{
+
+margin:10px;
+
+display:inline-block;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">Rocket<span>SA</span></div>
+
+<nav>
+
+<a href="#inicio">Inicio</a>
+<a href="#servicios">Servicios</a>
+<a href="#ia">IA</a>
+<a href="#contacto">Contacto</a>
+
+</nav>
+
+</header>
+
+<section class="hero" id="inicio">
+
+<div>
+
+<h1>Impulsamos Empresas hacia el Futuro 🚀</h1>
+
+<p>
+
+En Rocket SA ayudamos a empresas a crecer mediante consultoría estratégica, marketing digital, inteligencia artificial, automatización de procesos y transformación digital.
+
+</p>
+
+<a href="#servicios" class="btn">Conoce nuestros servicios</a>
+
+</div>
+
+</section>
+
+<section id="servicios">
+
+<h2 class="titulo">Nuestros Servicios</h2>
+
+<div class="grid">
+
+<div class="card">
+
+<h3>📈 Consultoría Empresarial</h3>
+
+<p>
+
+Optimización de procesos, estrategia, innovación y crecimiento empresarial.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>🚀 Marketing Digital</h3>
+
+<p>
+
+Publicidad, redes sociales, branding, campañas digitales y posicionamiento.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>🤖 Inteligencia Artificial</h3>
+
+<p>
+
+Automatización, asistentes inteligentes, ChatGPT, IA para empresas y productividad.
+
+</p>
+
+</div>
+
+<div class="card">
+
+<h3>💻 Tecnología</h3>
+
+<p>
+
+Desarrollo web, software empresarial, soluciones digitales y transformación tecnológica.
+
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="ia">
+
+<h2 class="titulo">Rocket SA en números</h2>
+
+<div class="stats">
+
+<div>
+
+<div class="number">250+</div>
+
+<div class="label">Proyectos</div>
+
+</div>
+
+<div>
+
+<div class="number">100%</div>
+
+<div class="label">Innovación</div>
+
+</div>
+
+<div>
+
+<div class="number">24/7</div>
+
+<div class="label">Soporte</div>
+
+</div>
+
+<div>
+
+<div class="number">AI</div>
+
+<div class="label">Automatización</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="contacto">
+
+<h2 class="titulo">Contáctanos</h2>
+
+<form>
+
+<input type="text" placeholder="Nombre">
+
+<input type="email" placeholder="Correo">
+
+<textarea rows="6" placeholder="¿Cómo podemos ayudarte?"></textarea>
+
+<button>Enviar Mensaje</button>
+
+</form>
+
+<div class="social">
+
+<a href="#">F</a>
+
+<a href="#">I</a>
+
+<a href="#">L</a>
+
+<a href="#">X</a>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 Rocket SA | Consultoría • Marketing • Inteligencia Artificial
+
+</footer>
+
+</body>
+
+</html>
